@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poshery | Coming Soon</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Georgia", "Times New Roman", serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #2b2118, #0d0b09 65%);
+      color: #f5ead8;
+      overflow: hidden;
+    }
+
+    .overlay {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.65));
+      position: relative;
+    }
+
+    .gold-line {
+      position: absolute;
+      width: 1px;
+      height: 70%;
+      background: linear-gradient(transparent, #c9a45c, transparent);
+      opacity: 0.35;
+    }
+
+    .gold-line.left { left: 8%; }
+    .gold-line.right { right: 8%; }
+
+    .card {
+      max-width: 760px;
+      width: 100%;
+      text-align: center;
+      border: 1px solid rgba(201, 164, 92, 0.35);
+      border-radius: 28px;
+      padding: 56px 28px;
+      background: rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+      animation: fadeUp 1.1s ease forwards;
+    }
+
+    .brand {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      color: #f8e6bd;
+      font-weight: 400;
+    }
+
+    .tagline {
+      margin-top: 12px;
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #c9a45c;
+    }
+
+    .divider {
+      width: 90px;
+      height: 1px;
+      background: #c9a45c;
+      margin: 34px auto;
+      opacity: 0.8;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    p {
+      max-width: 560px;
+      margin: 0 auto;
+      font-family: Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #d9c8ad;
+    }
+
+    .launch {
+      margin-top: 34px;
+      display: inline-block;
+      padding: 13px 28px;
+      border: 1px solid #c9a45c;
+      border-radius: 999px;
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #f8e6bd;
+    }
+
+    .footer {
+      margin-top: 32px;
+      font-family: Arial, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: #9d875f;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #c9a45c;
+      opacity: 0.8;
+      animation: float 5s infinite ease-in-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); opacity: 0.35; }
+      50% { transform: translateY(-22px); opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 42px 20px;
+      }
+
+      .brand {
+        letter-spacing: 5px;
+      }
+
+      .tagline {
+        letter-spacing: 3px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="overlay">
+    <div class="gold-line left"></div>
+    <div class="gold-line right"></div>
+
+    <span class="sparkle" style="top: 18%; left: 20%;"></span>
+    <span class="sparkle" style="top: 72%; left: 16%; animation-delay: 1s;"></span>
+    <span class="sparkle" style="top: 26%; right: 18%; animation-delay: 2s;"></span>
+    <span class="sparkle" style="bottom: 20%; right: 24%; animation-delay: 1.5s;"></span>
+
+    <section class="card">
+      <div class="brand">Poshery</div>
+      <div class="tagline">Designer Clothing • Luxury Fashion</div>
+
+      <div class="divider"></div>
+
+      <h1>Elegance Is Arriving Soon</h1>
+      <p>
+        Welcome to Poshery, a luxury designer clothing brand crafted for timeless style,
+        refined details, and modern sophistication. Our website is currently being prepared.
+      </p>
+
+      <div class="launch" id="statusText">Coming Soon</div>
+
+      <div class="footer">© <span id="year"></span> POSHERY. ALL RIGHTS RESERVED.</div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const messages = [
+      "Coming Soon",
+      "Luxury Loading",
+      "New Collection Soon",
+      "Stay Tuned"
+    ];
+
+    let index = 0;
+    const statusText = document.getElementById("statusText");
+
+    setInterval(() => {
+      index = (index + 1) % messages.length;
+      statusText.textContent = messages[index];
+    }, 2200);
+  </script>
+</body>
+</html>
